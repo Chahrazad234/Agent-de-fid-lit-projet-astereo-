@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>📊 Statistiques de Fidélité</h1>
+
+<ul>
+  <li><b>Total clients :</b> {{ total_clients }}</li>
+  <li><b>Total commandes :</b> {{ total_cmds }}</li>
+  <li><b>Total offres générées :</b> {{ total_offres }}</li>
+</ul>
+
+<h3>🥗 Top 5 des plats les plus commandés</h3>
+<table border="1" cellspacing="0" cellpadding="5">
+  <tr><th>Plat</th><th>Nombre de commandes</th></tr>
+  {% for plat in top_plats %}
+    <tr><td>{{ plat.plats }}</td><td>{{ plat.n }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
